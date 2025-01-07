@@ -69,12 +69,26 @@ To set up and run the Sign Language Translator locally:
 ---
 
 ## Screenshots
-
-![Sign-to-Text Translation](link-to-screenshot1.png)
 *Screenshot: Real-time gesture recognition converting sign gestures to text.*
 
-![Text-to-Sign Translation](link-to-screenshot2.png)
-*Screenshot: Translating written text into sign language visuals.*
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233002952.jpg
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233002961.jpg
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233002971.jpg
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233003077.jpg
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233003091.jpg
+
+## Videos
+Real-time gesture recognition converting sign gestures to text.*
+
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_120747.mp4
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_120933.mp4
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_122303.mp4
+
+*Translating voice into sign language visuals.*
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/Thank%20you.mp4
+https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/What%20is%20your%20name.mp4
+
+
 
 
 ## Contributing
@@ -113,5 +127,4 @@ For questions or suggestions, reach out:
 
 ---
 
-Thank you for checking out the Sign Language Translator! We hope this tool helps in breaking communication barriers and fostering inclusivity.
-
+Thank you for checking out the Sign Language Translator! I hope this tool helps in breaking communication barriers and fostering inclusivity.
