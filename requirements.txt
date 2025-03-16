@@ -4,3 +4,4 @@ numpy
 mediapipe
 speechrecognition
 gtts
+joblib
