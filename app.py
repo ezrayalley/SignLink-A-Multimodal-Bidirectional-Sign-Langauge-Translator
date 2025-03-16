@@ -1,145 +1,63 @@
 import streamlit as st
 import cv2
 import numpy as np
-import joblib
+import pickle
 import mediapipe as mp
 import speech_recognition as sr
 import sounddevice as sd
 import scipy.io.wavfile as wav
 import os
-import pickle
+from streamlit_webrtc import webrtc_streamer, VideoTransformerBase
 
-# Function to convert sign to text
-# Load the trained model
+# Load trained sign language model
 with open('model1.pickle', 'rb') as f:
     model = pickle.load(f)
 
-# Setup MediaPipe hands
+# MediaPipe setup
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 mp_drawing_styles = mp.solutions.drawing_styles
 
-hands = mp_hands.Hands(static_image_mode=False,  max_num_hands=2, min_detection_confidence=0.3)
+hands = mp_hands.Hands(static_image_mode=False, max_num_hands=2, min_detection_confidence=0.3)
 
-def recognize_gesture(frame, model):
-    """Recognizes sign language gestures from a webcam frame."""
-    data_aux = []
-    x_ = []
-    y_ = []
+# Gesture recognition function
+class SignLanguageTransformer(VideoTransformerBase):
+    def transform(self, frame):
+        img = frame.to_ndarray(format="bgr24")
+        data_aux = []
+        x_, y_ = [], []
 
-    # Convert frame to RGB for MediaPipe
-    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        frame_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        results = hands.process(frame_rgb)
 
-    # Process hand landmarks using MediaPipe
-    results = hands.process(frame_rgb)
-    if results.multi_hand_landmarks:
-        for hand_landmarks in results.multi_hand_landmarks:
-            # Draw landmarks on the frame
-            mp_drawing.draw_landmarks(
-                frame,
-                hand_landmarks,
-                mp_hands.HAND_CONNECTIONS,
-                mp_drawing_styles.get_default_hand_landmarks_style(),
-                mp_drawing_styles.get_default_hand_connections_style()
-            )
+        if results.multi_hand_landmarks:
+            for hand_landmarks in results.multi_hand_landmarks:
+                mp_drawing.draw_landmarks(
+                    img, hand_landmarks, mp_hands.HAND_CONNECTIONS,
+                    mp_drawing_styles.get_default_hand_landmarks_style(),
+                    mp_drawing_styles.get_default_hand_connections_style()
+                )
 
-            # Extract hand landmarks and normalize coordinates
-            for i in range(len(hand_landmarks.landmark)):
-                x = hand_landmarks.landmark[i].x
-                y = hand_landmarks.landmark[i].y
-                x_.append(x)
-                y_.append(y)
+                for i in range(len(hand_landmarks.landmark)):
+                    x = hand_landmarks.landmark[i].x
+                    y = hand_landmarks.landmark[i].y
+                    x_.append(x)
+                    y_.append(y)
 
-            # Normalize coordinates by shifting to the minimum x and y
-            for i in range(len(hand_landmarks.landmark)):
-                x = hand_landmarks.landmark[i].x
-                y = hand_landmarks.landmark[i].y
-                data_aux.append(x - min(x_))
-                data_aux.append(y - min(y_))
+                for i in range(len(hand_landmarks.landmark)):
+                    x = hand_landmarks.landmark[i].x
+                    y = hand_landmarks.landmark[i].y
+                    data_aux.append(x - min(x_))
+                    data_aux.append(y - min(y_))
 
-            # Ensure the feature length matches the trained model's expectations
-            if len(data_aux) == model.n_features_in_:
-                # Predict the sign word using the trained model
-                prediction = model.predict([np.asarray(data_aux)])
-                predicted_word = prediction[0]
+                if len(data_aux) == model.n_features_in_:
+                    prediction = model.predict([np.asarray(data_aux)])
+                    predicted_word = prediction[0]
+                    cv2.putText(img, predicted_word, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2, cv2.LINE_AA)
 
-                # Display predicted word on frame
-                cv2.putText(frame, predicted_word, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2, cv2.LINE_AA)
+        return img
 
-                return predicted_word  # Return the recognized word
-
-    return None  # No gesture detected
-    
-import pyttsx3    
-tts_engine = pyttsx3.init()
-
-# Function to convert speech to sign videos
-# Path to the directory containing gesture videos
-gesture_video_path = "D:/MY FILES/My Coding Projects/Sign language Project/My-Sign-Language-Project/Sign videos"
-
-# Mapping recognized words to gesture videos
-gesture_mapping = {
-    "Bad": f"{gesture_video_path}/Bad.mp4",
-    "thank you": f"{gesture_video_path}/Thank you.mp4",
-    "welcome": f"{gesture_video_path}/Welcome.mp4",
-    "how are you": f"{gesture_video_path}/How are you.mp4",
-    "beautiful": f"{gesture_video_path}/Beautiful.mp4",
-    "what is your name": f"{gesture_video_path}/What is your name.mp4",
-    "teach": f"{gesture_video_path}/Teach.mp4",
-    "teacher": f"{gesture_video_path}/Teacher.mp4",
-    "today": f"{gesture_video_path}/Today.mp4",
-    "tomorrow": f"{gesture_video_path}/Tomorrow.mp4",
-    "travel": f"{gesture_video_path}/Travel.mp4",
-    "university": f"{gesture_video_path}/University.mp4",
-    "what is your occupation": f"{gesture_video_path}/What is your occupation.mp4",
-    "woman": f"{gesture_video_path}/Woman.mp4",
-    "work": f"{gesture_video_path}/Work.mp4",
-    "yes": f"{gesture_video_path}/Yes.mp4",
-    "yesterday": f"{gesture_video_path}/Yesterday.mp4",
-    "marriage": f"{gesture_video_path}/Marriage.mp4",
-    "mother": f"{gesture_video_path}/Mother.mp4",
-    "my name is Ezra": f"{gesture_video_path}/My name is Ezra.mp4",
-    "no": f"{gesture_video_path}/No.mp4",
-    "peace": f"{gesture_video_path}/Peace.mp4",
-    "house": f"{gesture_video_path}/House.mp4",
-    "how old are you": f"{gesture_video_path}/How old are you.mp4",
-    "man": f"{gesture_video_path}/Man.mp4",
-    "go": f"{gesture_video_path}/Go.mp4",
-    "good afternoon": f"{gesture_video_path}/Good afternoon.mp4",
-    "good evening": f"{gesture_video_path}/Good evening.mp4",
-    "good morning": f"{gesture_video_path}/Good morning.mp4",
-    "good": f"{gesture_video_path}/Good.mp4",
-    "divorce": f"{gesture_video_path}/Divorce.mp4",
-    "family": f"{gesture_video_path}/Family.mp4",
-    "father": f"{gesture_video_path}/Father.mp4",
-    "fine": f"{gesture_video_path}/Fine.mp4",
-    "friend": f"{gesture_video_path}/Friend.mp4",
-    "brother": f"{gesture_video_path}/Brother.mp4",
-    "come": f"{gesture_video_path}/Come.mp4",
-    "country": f"{gesture_video_path}/Country.mp4"
-}
-
-def play_video(video_path):
-    cap = cv2.VideoCapture(video_path)
-    if not cap.isOpened():
-        st.error(f"Error: Could not open video {video_path}")
-        return
-
-    stframe = st.empty()
-    while cap.isOpened():
-        ret, frame = cap.read()
-        if not ret:
-            break
-        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        stframe.image(frame, channels="RGB")
-    cap.release()
-    
-# Function to convert text to speech
-def text_to_speech(text):
-    tts_engine.say(text)  # Convert text to speech
-    tts_engine.runAndWait()  # Wait for the speech to finish
-
-# Function to convert speech to text
+# Speech-to-Text functions
 def record_audio(filename="output.wav", duration=5, samplerate=44100):
     st.write("Recording audio... Speak now!")
     audio = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1, dtype='int16')
@@ -153,14 +71,45 @@ def recognize_speech_from_file(filename):
         st.write("Processing audio for speech recognition...")
         audio_data = recognizer.record(source)
         try:
-            text = recognizer.recognize_google(audio_data).lower()
-            return text
+            return recognizer.recognize_google(audio_data).lower()
         except sr.UnknownValueError:
-            st.error("Google Speech Recognition could not understand the audio.")
+            st.error("Could not understand the audio.")
         except sr.RequestError as e:
-            st.error(f"Could not request results from Google Speech Recognition; {e}")
+            st.error(f"Speech recognition request error: {e}")
     return None
 
+# Sign-to-Text & Sign-to-Speech
+import pyttsx3
+tts_engine = pyttsx3.init()
+
+def text_to_speech(text):
+    tts_engine.say(text)
+    tts_engine.runAndWait()
+
+# Text-to-Sign Video Mapping
+gesture_video_path = "D:/MY FILES/My Coding Projects/Sign language Project/My-Sign-Language-Project/Sign videos"
+gesture_mapping = {
+    "Bad": f"{gesture_video_path}/Bad.mp4",
+    "thank you": f"{gesture_video_path}/Thank you.mp4",
+    "welcome": f"{gesture_video_path}/Welcome.mp4",
+    "how are you": f"{gesture_video_path}/How are you.mp4",
+}
+
+def play_video(video_path):
+    cap = cv2.VideoCapture(video_path)
+    if not cap.isOpened():
+        st.error(f"Error: Could not open video {video_path}")
+        return
+    stframe = st.empty()
+    while cap.isOpened():
+        ret, frame = cap.read()
+        if not ret:
+            break
+        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        stframe.image(frame, channels="RGB")
+    cap.release()
+
+# Streamlit App
 def main():
     st.title("Bidirectional Sign Language Translator")
     mode = st.sidebar.selectbox("Choose a Mode", ["Speech-to-Text", "Speech-to-Sign", "Text-to-Sign", "Gesture Recognition"])
@@ -187,32 +136,17 @@ def main():
     elif mode == "Text-to-Sign":
         st.header("Text-to-Sign")
         user_input = st.text_input("Enter text to translate to sign")
-
-        if user_input:  # Ensure input is provided before showing the button
-            if st.button("Translate"):
-                if user_input in gesture_mapping:
-                    st.write(f"Playing video for: {user_input}")
-                    play_video(gesture_mapping[user_input])
-                else:
-                    st.error("No matching sign found for the entered text.")
-
-
+        if user_input and st.button("Translate"):
+            if user_input in gesture_mapping:
+                st.write(f"Playing video for: {user_input}")
+                play_video(gesture_mapping[user_input])
+            else:
+                st.error("No matching sign found for the entered text.")
 
     elif mode == "Gesture Recognition":
         st.header("Gesture Recognition")
-        cap = cv2.VideoCapture(0)
-        stframe = st.empty()
-        prediction_placeholder = st.empty()
-        if st.button("Start Webcam"):
-            while cap.isOpened():
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                prediction = recognize_gesture(frame, model)
-                stframe.image(frame, channels="RGB")
-                prediction_placeholder.write(f"Predicted Gesture: {prediction}")
-            cap.release()
+        st.write("Using WebRTC for real-time webcam gesture recognition")
+        webrtc_streamer(key="sign-language-camera", video_transformer_factory=SignLanguageTransformer)
 
 if __name__ == "__main__":
     main()
