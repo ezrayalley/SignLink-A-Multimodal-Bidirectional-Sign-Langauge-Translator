@@ -4,7 +4,8 @@ numpy
 mediapipe
 speechrecognition
 gtts
-joblib
 sounddevice
 numpy
 scipy
+scikit-learn
+joblib
