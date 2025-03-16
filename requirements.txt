@@ -5,3 +5,6 @@ mediapipe
 speechrecognition
 gtts
 joblib
+sounddevice
+numpy
+scipy
