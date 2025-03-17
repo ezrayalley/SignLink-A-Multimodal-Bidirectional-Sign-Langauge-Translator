@@ -72,6 +72,9 @@ To set up and run the Sign Language Translator locally:
 ---
 
 ## Screenshots
+
+https://github.com/ezrayalley/Bidirectional-Sign-Langauge-Translator/blob/main/Sign%20Pictures/Screenshot%202025-03-17%20173128.png
+
 *Screenshot: Real-time gesture recognition converting sign gestures to text.*
 
 https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233002952.jpg
