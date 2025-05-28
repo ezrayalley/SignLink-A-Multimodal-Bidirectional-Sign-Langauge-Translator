@@ -3,7 +3,8 @@
 A cutting-edge Sign Language Translator designed to bridge the communication gap between the hearing and non-hearing communities.
 This tool translates sign gestures into text and voice, and vice versa, enabling seamless communication.
 --
-![image](https://github.com/user-attachments/assets/3e8cf563-7419-453d-be95-aaaa51e17b15)
+![image](https://github.com/user-attachments/assets/d95e5a9f-8695-423b-9153-f42e80840cf8)
+
 
 
 
