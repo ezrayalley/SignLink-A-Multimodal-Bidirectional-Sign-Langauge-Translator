@@ -74,7 +74,6 @@ To set up and run the Sign Language Translator locally:
 
 ## Screenshots
 
-# Live App
 https://github.com/ezrayalley/Bidirectional-Sign-Langauge-Translator/blob/main/Sign%20Pictures/Screenshot%202025-03-17%20173128.png
 https://github.com/ezrayalley/Bidirectional-Sign-Langauge-Translator/blob/main/Sign%20Pictures/Screenshot%202025-03-17%20171937.png
 
