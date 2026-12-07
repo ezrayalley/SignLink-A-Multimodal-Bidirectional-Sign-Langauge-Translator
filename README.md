@@ -85,19 +85,6 @@ https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures
 https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233003077.jpg
 https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Pictures/1736233003091.jpg
 
-## Videos
-Real-time gesture recognition converting sign gestures to text.*
-
-https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_120747.mp4
-https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_120933.mp4
-https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/VID_20250107_122303.mp4
-
-*Translating voice into sign language visuals.*
-https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/Thank%20you.mp4
-https://github.com/ezrayalley/Sign-Language-Translator/blob/main/Sign%20Videos/What%20is%20your%20name.mp4
-
-
-
 
 ## Contributing
 
