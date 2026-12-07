@@ -67,14 +67,14 @@ flowchart LR
 
 <!-- Paths are relative to the repo root. Check that the "Sign Pictures" folder is in the same repo as this README. -->
 
-**Real-time gesture recognition converting signs to text**
+**Real-time gesture and speech recognition**
 
 <p align="center">
   <img src="Sign%20Pictures/Screenshot%202025-03-17%20173128.png" alt="Gesture recognition screenshot 1" width="48%"/>
   <img src="Sign%20Pictures/Screenshot%202025-03-17%20171937.png" alt="Gesture recognition screenshot 2" width="48%"/>
 </p>
 
-**Gesture samples**
+**Converting Sign to Text, Gesture samples**
 
 <p align="center">
   <img src="Sign%20Pictures/1736233002952.jpg" width="19%"/>
@@ -86,18 +86,7 @@ flowchart LR
 
 ---
 
-## 🎬 Demo Videos
 
-GitHub plays videos on their own page, so click a link to watch.
-
-**Sign to text (real-time recognition)**
-- [Demo 1](Sign%20Videos/VID_20250107_120747.mp4)
-- [Demo 2](Sign%20Videos/VID_20250107_120933.mp4)
-- [Demo 3](Sign%20Videos/VID_20250107_122303.mp4)
-
-**Voice to sign (spoken phrase shown as signs)**
-- [Thank you](Sign%20Videos/Thank%20you.mp4)
-- [What is your name](Sign%20Videos/What%20is%20your%20name.mp4)
 
 ---
 
@@ -165,18 +154,9 @@ pip install pyttsx3 SpeechRecognition
 
 ---
 
-## ⚠️ Limitations
-
-- **Limited vocabulary:** it recognises the gestures it was trained on, not full sign language grammar.
-- **Not yet evaluated:** no formal accuracy testing across users and conditions.
-- **Conditions matter:** camera quality, lighting and background can affect recognition.
-- **Not a replacement for interpreters:** it is an assistive prototype.
-
 ---
 
 ## 🔮 Future Work
-
-- 📊 Evaluate accuracy across signers and conditions
 - 🗣️ Move from single gestures to continuous signing
 - 🤝 Co-design and test with Deaf and hard-of-hearing users
 - 🌍 Add more sign languages and a larger vocabulary
@@ -187,13 +167,6 @@ pip install pyttsx3 SpeechRecognition
 ## 🤝 Contributing
 
 Contributions are welcome!
-
-```bash
-git checkout -b feature-name
-git commit -m "Add feature: feature-name"
-git push origin feature-name
-```
-Then open a pull request.
 
 ---
 
